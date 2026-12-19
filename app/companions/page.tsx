@@ -2,7 +2,7 @@ import CompanionCard from "@/components/companioncard";
 import CompanionForm from "@/components/companionform"
 import SearchInput from "@/components/searchinput";
 import SubjectFilters from "@/components/subjectfilters";
-import { getAllCompanions } from "@/lib/action/companion.actions";
+import { getAllCompanions, getBookmarkedCompanions } from "@/lib/action/companion.actions";
 import { getSubjectColor } from "@/lib/utils";
 
 const CompaniosLibrary = async ({ 
@@ -16,6 +16,7 @@ const CompaniosLibrary = async ({
   const topic = filters.topic ? filters.topic : '';
 
   const companions = await getAllCompanions({ subject, topic });
+  const bookmarkedIds = new Set((await getBookmarkedCompanions()).map((c) => c.id));
   console.log(companions);
   return (
     <main >
@@ -32,6 +33,7 @@ const CompaniosLibrary = async ({
                   key={companion.id} 
                   {...companion} 
                   color={getSubjectColor(companion.subject)}
+                  bookmarked={bookmarkedIds.has(companion.id)}
             
             />
           

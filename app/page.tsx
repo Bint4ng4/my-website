@@ -2,11 +2,12 @@ import CompanionCard from '@/components/companioncard'
 import CompanionList from '@/components/companionlist'
 import Cta from '@/components/CTA'
 import { recentSessions } from '@/constants'
-import { getAllCompanions, getRecentSession } from '@/lib/action/companion.actions'
+import { getAllCompanions, getBookmarkedCompanions, getRecentSession } from '@/lib/action/companion.actions'
 import { getSubjectColor } from '@/lib/utils'
 
 const Page = async() => {
   const companions = await getAllCompanions({limit: 3});
+  const bookmarkedIds = new Set((await getBookmarkedCompanions()).map((c) => c.id));
   const recentSessionCompanions = await getRecentSession(10);
   
   
@@ -20,6 +21,7 @@ const Page = async() => {
             key={companion.id}
             {...companion}
             color={getSubjectColor(companion.subject)}
+            bookmarked={bookmarkedIds.has(companion.id)}
           />
         ))}
          {/* <CompanionCard 

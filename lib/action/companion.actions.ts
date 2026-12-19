@@ -1,6 +1,7 @@
 'use server';
 
 import { auth } from "@clerk/nextjs/server";
+import { revalidatePath } from "next/cache";
 import { createSupabaseClient } from "@/lib/supabase";
 import { companionFormSchema } from "@/lib/action/companion.schema";
 
@@ -113,6 +114,45 @@ export const addToSessionHistory = async (companionid: string) => {
     if (error) throw new Error(error.message);
 
     return data;
+}
+
+export const setBookmark = async (companionId: string, bookmarked: boolean) => {
+    const { userId } = await auth();
+    if (!userId) throw new Error('Unauthorized');
+
+    const supabase = createSupabaseClient();
+    const { error } = bookmarked
+        ? await supabase.from('bookmarks').upsert(
+            { user_id: userId, companion_id: companionId },
+            { onConflict: 'user_id,companion_id', ignoreDuplicates: true })
+        : await supabase.from('bookmarks').delete()
+            .eq('user_id', userId)
+            .eq('companion_id', companionId);
+
+    if (error) throw new Error(error.message);
+
+    revalidatePath('/', 'layout');
+}
+
+// Takes no userId argument: a caller can only ever read their own bookmarks.
+export const getBookmarkedCompanions = async (): Promise<Companion[]> => {
+    const { userId } = await auth();
+    if (!userId) return [];
+
+    const supabase = createSupabaseClient();
+    const { data, error } = await supabase
+        .from('bookmarks')
+        .select('companions:companion_id(*)')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false });
+
+    // Return empty instead of throwing so a bookmark failure never takes down the public homepage.
+    if (error) {
+        console.error('Supabase Error:', error.message);
+        return [];
+    }
+
+    return data.map(item => item.companions as unknown as Companion);
 }
 
 export const getRecentSession = async (limit = 10) => {

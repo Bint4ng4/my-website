@@ -5,7 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { getUserCompanion, getUserSession } from "@/lib/action/companion.actions";
+import { getBookmarkedCompanions, getUserCompanion, getUserSession } from "@/lib/action/companion.actions";
 import { currentUser } from "@clerk/nextjs/server";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -18,6 +18,7 @@ const Profile = async() => {
 
   const companions = await getUserCompanion(user.id);
   const sessionHistory = await getUserSession(user.id);
+  const bookmarked = await getBookmarkedCompanions();
   return (
     <main className="min-lg:w-3/4">
       <section className="flex justify-between gap-4 max-sm:flex-col items-center">
@@ -51,6 +52,12 @@ const Profile = async() => {
 
       </section>
       <Accordion type="multiple" >
+        <AccordionItem value="bookmarks">
+          <AccordionTrigger className="text-2xl font-bold">Bookmarked Companions ({bookmarked.length})</AccordionTrigger>
+          <AccordionContent>
+            <CompanionList title="Bookmarked Companions" companions={bookmarked} />
+          </AccordionContent>
+        </AccordionItem>
         <AccordionItem value="recent">
           <AccordionTrigger className="text-2xl font-bold">Recent Sessions</AccordionTrigger>
           <AccordionContent>
