@@ -33,7 +33,7 @@ const CompanionList = ({ companions, classname }: CompanionComponentProps) => {
                 
                 {companions?.map(({ id, subject, name, topic, duration }) => (
                 <TableRow key={id}>
-                <TableCell> 
+                <TableCell className="whitespace-normal"> 
                     <Link href={`/companions/${id}`}>
                         <div className="flex items-center gap-2">
                             <div className="size-[72px] 

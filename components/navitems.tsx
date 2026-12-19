@@ -13,7 +13,7 @@ const navItems = [
 const NavItems = () => {
     const pathname = usePathname();
   return (
-    <nav className="flex items-center gap-7">
+    <nav className="flex items-center gap-7 max-sm:gap-3">
         {navItems.map(({label, href}) => (   
             <Link 
                 href={href} 

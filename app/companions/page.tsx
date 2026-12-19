@@ -27,7 +27,7 @@ const CompaniosLibrary = async ({
          <SubjectFilters />
        </div>
        </section>
-       <section className="flex justify-between">
+       <section className="companions-grid">
         {companions.map((companion) => (
              <CompanionCard
                   key={companion.id} 

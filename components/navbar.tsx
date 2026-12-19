@@ -17,7 +17,7 @@ const Navbar = () => {
             />
         </div>
       </Link>
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-8 max-sm:gap-3">
             <NavItems />
             {/* <SignOutButton > */}
               <div className="flex items-center gap-2">
