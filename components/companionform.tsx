@@ -37,11 +37,13 @@ import { subjects } from "@/constants"
 import { Textarea } from "./ui/textarea"
 import { redirect } from "next/navigation"
 import { createCompanion } from "@/lib/action/companion.actions"
+import { NAME_MAX, TOPIC_MAX } from "@/lib/action/companion.schema"
 
     const formSchema = z.object({
             name: z
                 .string()
                 .min(1, "name is required.")
+                .max(NAME_MAX, `Name can be at most ${NAME_MAX} characters.`)
                 ,
             subject: z
                 .string()
@@ -50,6 +52,7 @@ import { createCompanion } from "@/lib/action/companion.actions"
             topic: z
                 .string()
                 .min(1, { message: "Topic is required." })
+                .max(TOPIC_MAX, `Topic can be at most ${TOPIC_MAX} characters.`)
                 ,
             voice: z
                 .string()

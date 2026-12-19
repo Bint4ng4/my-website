@@ -121,7 +121,7 @@ const CompanionComponent = ({ companionId, subject, name, topic, userName,
                             />
                         </div>
                     </div>
-                    <p className="font-bold text-2xl ">{name}</p>
+                    <p className="font-bold text-2xl max-w-full px-4 text-center line-clamp-2 wrap-anywhere">{name}</p>
                 </div>
                 <div className="user-section">
 
@@ -174,12 +174,12 @@ const CompanionComponent = ({ companionId, subject, name, topic, userName,
                     {message.map((message) => {
                         if (message.role === 'assistant') {
                             return (
-                                <p key={message.id} className="max-sm:text-sm">
+                                <p key={message.id} className="max-sm:text-sm wrap-anywhere">
                                     {name.split(' ')[0].replace(/[.,]/g, '')}; {message.content}
                                 </p>
                             )
                         } else {
-                            return <p key={message.id} className="text-primary max-sm:text-sm">
+                            return <p key={message.id} className="text-primary max-sm:text-sm wrap-anywhere">
                                 {userName}: {message.content}
                             </p>
                         }

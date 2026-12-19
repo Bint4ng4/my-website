@@ -48,11 +48,11 @@ const CompanionList = ({ companions, classname }: CompanionComponentProps) => {
                                     className="w-auto h-auto"
                                     />
                             </div>
-                            <div className="flex flex-col gap-2">
-                                    <p className="font-bold text-2xl">
+                            <div className="flex flex-col gap-2 min-w-0">
+                                    <p className="font-bold text-2xl line-clamp-2 wrap-anywhere">
                                         {name}
                                     </p> 
-                                    <p className="text-lg">
+                                    <p className="text-lg line-clamp-2 wrap-anywhere">
                                             {topic}
                                     </p>
                                         

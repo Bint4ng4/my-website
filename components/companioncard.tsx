@@ -20,8 +20,8 @@ const CompanionCard = ({ id, name, topic, subject, duration, color, bookmarked }
             <BookmarkButton companionId={id} bookmarked={bookmarked} />
            
        </div>
-       <h2 className="text-2xl font-bold">{name}</h2>
-       <p className="text-sm">{topic}</p>
+       <h2 className="text-2xl font-bold line-clamp-2 wrap-anywhere">{name}</h2>
+       <p className="text-sm line-clamp-3 wrap-anywhere">{topic}</p>
        <div className="flex items-center gap-2">
             <Image src="/icons/clock.svg" alt="duration" width={13.5} 
             height={13.5} />
