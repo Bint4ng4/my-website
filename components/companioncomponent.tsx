@@ -38,7 +38,7 @@ const CompanionComponent = ({ companionId, subject, name, topic, userName,
 
         const onMessage = (message: Message) => {
             if (message.type === 'transcript' && message.transcriptType === 'final') {
-                const newMessage = { role: message.role, content: message.transcript }
+                const newMessage = { id: crypto.randomUUID(), role: message.role, content: message.transcript }
 
                 setMessage((prev) => [newMessage, ...prev])
             }
@@ -174,12 +174,12 @@ const CompanionComponent = ({ companionId, subject, name, topic, userName,
                     {message.map((message) => {
                         if (message.role === 'assistant') {
                             return (
-                                <p key={message.content} className="max-sm:text-sm">
-                                    {name.split(' ')[0].replace('/[.,]/g', '')}; {message.content}
+                                <p key={message.id} className="max-sm:text-sm">
+                                    {name.split(' ')[0].replace(/[.,]/g, '')}; {message.content}
                                 </p>
                             )
                         } else {
-                            return <p key={message.content} className="text-primary max-sm:text-sm">
+                            return <p key={message.id} className="text-primary max-sm:text-sm">
                                 {userName}: {message.content}
                             </p>
                         }

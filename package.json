@@ -14,7 +14,7 @@
     "@jsmastery/utils": "^1.0.2",
     "@sentry/nextjs": "^10.47.0",
     "@supabase/supabase-js": "^2.101.1",
-    "@vapi-ai/web": "^2.5.2",
+    "@vapi-ai/web": "^2.7.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lottie-react": "^2.4.1",
